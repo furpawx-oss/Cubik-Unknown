@@ -1070,55 +1070,6 @@ export class WeaponsManager {
     return pickup;
   }
 
-  public dropItemFromInventory(kind: WeaponKind): void {
-    let wasEquippedHand: HandSide | null = null;
-    if (this.leftHandItem === kind) {
-      this.leftHandItem = null;
-      wasEquippedHand = 'left';
-    } else if (this.rightHandItem === kind) {
-      this.rightHandItem = null;
-      wasEquippedHand = 'right';
-    }
-    if (kind === 'faca') {
-      this.ownedItems.delete('faca');
-    }
-    this.syncSelectedKindFromHands();
-    this.emitInventoryIfChanged(true);
-
-    const spawnPos = new THREE.Vector3();
-    const spawnQuat = new THREE.Quaternion();
-
-    this.camera.getWorldDirection(this._camForward);
-    this._camRight.crossVectors(this._camForward, this._worldUp).normalize();
-
-    if (wasEquippedHand) {
-      const socket = wasEquippedHand === 'left' ? this.steve.leftHandSocket : this.steve.rightHandSocket;
-      socket.getWorldPosition(spawnPos);
-      socket.getWorldQuaternion(spawnQuat);
-    } else {
-      const playerPos = this.controller.getPosition();
-      spawnPos.set(
-        playerPos.x + this._camForward.x * 0.52,
-        Math.max(0.2, playerPos.y + 0.82),
-        playerPos.z + this._camForward.z * 0.52,
-      );
-      spawnQuat.setFromAxisAngle(this._worldUp, Math.atan2(this._camForward.x, this._camForward.z));
-    }
-    spawnPos.y = Math.max(0.18, spawnPos.y);
-
-    const playerVel = this.controller.getVelocity(this._fallVelScratch);
-    const dropDir = this._camForward.clone();
-    dropDir.y += 0.08;
-    dropDir.normalize();
-
-    const vel = dropDir.multiplyScalar(2.2).addScaledVector(playerVel, 0.4);
-    const angVel = new THREE.Vector3()
-      .addScaledVector(this._camRight, 2.2)
-      .addScaledVector(this._worldUp, (Math.random() - 0.5) * 1.8);
-
-    this.spawnPhysicalPickupProp(kind, spawnPos, spawnQuat, vel, angVel);
-  }
-
   private throwHeldItem(hand: HandSide, release: ThrowReleaseData): void {
     const kind = hand === 'left' ? this.leftHandItem : this.rightHandItem;
     if (!kind) return;
