@@ -1223,12 +1223,16 @@ export class WeaponsManager {
     if (this.tryPickupNearbyItem()) {
       return true;
     }
+    if (this.getHeldKnifeHand() && this.selectedKind === 'faca') {
+      this.knifeSlashKick = 1.0;
+      return true;
+    }
     return this.tryPlaceSelected();
   }
 
   public handleSecondaryAction(): boolean {
     if (this.getHeldKnifeHand() && this.selectedKind === 'faca') {
-      return this.performKnifeAmputate();
+      return false;
     }
     return this.tryPlaceSelected();
   }
