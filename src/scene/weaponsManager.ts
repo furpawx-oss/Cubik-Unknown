@@ -1306,7 +1306,6 @@ export class WeaponsManager {
       return false;
     }
     this.knifeSlashKick = 1.0;
-    this.audio.playClick(true);
 
     this.raycaster.setFromCamera(this._ndcCenter, this.camera);
     this.raycaster.far = 3.2;
@@ -2293,18 +2292,20 @@ export class WeaponsManager {
     this.handRightGroup.visible = showRight;
 
     const placeDip = Math.sin(this.placeSwingKick * Math.PI) * 0.14;
-    const knifeKick = Math.sin(this.knifeSlashKick * Math.PI) * 0.22;
+    const knifeKick = Math.sin(this.knifeSlashKick * Math.PI) * 0.65;
 
     if (showLeft && this.leftHandItem) {
       this.handLeftModels[this.leftHandItem].visible = true;
       const leftAction = this.leftHandItem === 'faca' ? knifeKick : placeDip;
-      this.handLeftGroup.rotation.set(-leftAction * 0.9, leftAction * 0.3, 0);
+      const leftRoll = this.leftHandItem === 'faca' ? -leftAction * 0.45 : 0;
+      this.handLeftGroup.rotation.set(-leftAction * 0.9, leftAction * 0.45, leftRoll);
     }
 
     if (showRight && this.rightHandItem) {
       this.handRightModels[this.rightHandItem].visible = true;
       const rightAction = this.rightHandItem === 'faca' ? knifeKick : placeDip;
-      this.handRightGroup.rotation.set(-rightAction * 0.9, -rightAction * 0.3, 0);
+      const rightRoll = this.rightHandItem === 'faca' ? rightAction * 0.45 : 0;
+      this.handRightGroup.rotation.set(-rightAction * 0.9, -rightAction * 0.45, rightRoll);
     }
 
     if (showHandsInWorld && this.selectedKind && PLACEABLE_KINDS.has(this.selectedKind)) {
