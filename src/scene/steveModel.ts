@@ -596,7 +596,8 @@ export function createSteveModel(
   );
   rightForearmMesh.castShadow = true;
   rightForearmMesh.receiveShadow = true;
-  rightForearmMesh.position.set(0, -3 * PX, 0);
+  rightForearmMesh.position.set(0, -2.55 * PX, 0);
+  rightForearmMesh.scale.set(0.994, 1, 0.994);
 
   const rightForearmSleeveClassicGeo = createBoxGeo('rightSleeve', 4, 6, 4, 0.25, 'lower', true);
   const rightForearmSleeveSlimGeo = createBoxGeo('rightSleeveSlim', 3, 6, 4, 0.25, 'lower', true);
@@ -606,7 +607,8 @@ export function createSteveModel(
   );
   rightForearmSleeveMesh.castShadow = false;
   rightForearmSleeveMesh.receiveShadow = true;
-  rightForearmSleeveMesh.position.set(0, -3 * PX, 0);
+  rightForearmSleeveMesh.position.set(0, -2.55 * PX, 0);
+  rightForearmSleeveMesh.scale.set(0.994, 1, 0.994);
 
   const rightUpperGoreClassicGeo = createBoxGeo('rightArm', 4, 6, 4, 0.32, 'upper', true);
   const rightUpperGoreSlimGeo = createBoxGeo('rightArmSlim', 3, 6, 4, 0.32, 'upper', true);
@@ -701,7 +703,8 @@ export function createSteveModel(
   );
   leftForearmMesh.castShadow = true;
   leftForearmMesh.receiveShadow = true;
-  leftForearmMesh.position.set(0, -3 * PX, 0);
+  leftForearmMesh.position.set(0, -2.55 * PX, 0);
+  leftForearmMesh.scale.set(0.994, 1, 0.994);
 
   const leftForearmSleeveClassicGeo = createBoxGeo('leftSleeve', 4, 6, 4, 0.25, 'lower', true);
   const leftForearmSleeveSlimGeo = createBoxGeo('leftSleeveSlim', 3, 6, 4, 0.25, 'lower', true);
@@ -711,7 +714,8 @@ export function createSteveModel(
   );
   leftForearmSleeveMesh.castShadow = false;
   leftForearmSleeveMesh.receiveShadow = true;
-  leftForearmSleeveMesh.position.set(0, -3 * PX, 0);
+  leftForearmSleeveMesh.position.set(0, -2.55 * PX, 0);
+  leftForearmSleeveMesh.scale.set(0.994, 1, 0.994);
 
   const leftUpperGoreClassicGeo = createBoxGeo('leftArm', 4, 6, 4, 0.32, 'upper', true);
   const leftUpperGoreSlimGeo = createBoxGeo('leftArmSlim', 3, 6, 4, 0.32, 'upper', true);
