@@ -33,6 +33,7 @@ export default function App() {
     const playKeyType = createUiAudioPool(SONS.teclado_digitando[0], 6);
 
     const onPointerDown = (e: PointerEvent) => {
+      if (document.pointerLockElement) return;
       const target = e.target as HTMLElement | null;
       if (!target) return;
       if (target.closest('button, [role="button"], a, select, input[type="checkbox"], input[type="radio"]')) {
