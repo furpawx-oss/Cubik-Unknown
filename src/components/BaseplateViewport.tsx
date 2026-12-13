@@ -954,6 +954,15 @@ export function BaseplateViewport() {
     const unsubscribeInv = weapons.subscribeInventory((snap) => {
       setInventoryState(snap);
     });
+    const unsubscribePickup = weapons.subscribeItemPickup((kind) => {
+      setInventorySlots((slots) => addItemToGenericSlots(slots, kind).slots);
+    });
+    const unsubscribeDrop = weapons.subscribeItemDrop((kind) => {
+      setInventorySlots((slots) => {
+        const idx = slots.indexOf(kind);
+        return idx >= 0 ? removeItemAtGenericSlot(slots, idx).slots : slots;
+      });
+    });
 
     const isGameplayInputReady = () =>
       !showIntroRef.current &&
