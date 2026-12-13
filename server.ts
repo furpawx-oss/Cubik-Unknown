@@ -708,6 +708,19 @@ export function removeStyle(id) {
         return;
       }
 
+      if (msg.type === 'world:event' && msg.event && typeof msg.event === 'object') {
+        broadcastToRoom(
+          joinedRoom,
+          {
+            type: 'world:event',
+            senderId: selfId,
+            event: msg.event,
+          },
+          selfId,
+        );
+        return;
+      }
+
       if (msg.type === 'chat') {
         const text = sanitizeText(msg.text, 200, '');
         if (!text) return;
