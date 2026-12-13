@@ -1222,8 +1222,8 @@ export function BaseplateViewport() {
 
         lighting.update(elapsed, bodyPos.x, bodyPos.z);
 
-        // Broadcast local player state to multiplayer room (~20Hz)
-        if (mpSessionRef.current && now - lastNetSend >= 50) {
+        // Broadcast local player state to multiplayer room (~60Hz / 16ms)
+        if (mpSessionRef.current && now - lastNetSend >= 16) {
           lastNetSend = now;
           mpSessionRef.current.sendState({
             x: bodyPos.x,
@@ -1247,7 +1247,7 @@ export function BaseplateViewport() {
         remote.rig.root.visible = !isMenuOrbit;
         if (isMenuOrbit) continue;
 
-        const lerpAlpha = 1 - Math.exp(-14 * dt);
+        const lerpAlpha = 1 - Math.exp(-22 * dt);
         remote.currentPos.lerp(remote.targetPos, lerpAlpha);
         remote.currentYaw = THREE.MathUtils.damp(remote.currentYaw, remote.targetYaw, 16, dt);
         remote.currentPitch = THREE.MathUtils.damp(remote.currentPitch, remote.targetPitch, 16, dt);
