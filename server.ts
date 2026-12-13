@@ -44,6 +44,9 @@ interface PlayerState {
   isSwinging: boolean;
   emoteId: string | null;
   emoteLoop: boolean;
+  leftHandItem?: string | null;
+  rightHandItem?: string | null;
+  ragdollActive?: boolean;
   isSlimArms: boolean;
   skinDataUrl: string | null;
 }
@@ -659,6 +662,9 @@ export function removeStyle(id) {
         s.isSwinging = Boolean(msg.isSwinging);
         s.emoteId = typeof msg.emoteId === 'string' ? msg.emoteId.slice(0, 40) : null;
         s.emoteLoop = Boolean(msg.emoteLoop);
+        s.leftHandItem = typeof msg.leftHandItem === 'string' ? msg.leftHandItem.slice(0, 32) : null;
+        s.rightHandItem = typeof msg.rightHandItem === 'string' ? msg.rightHandItem.slice(0, 32) : null;
+        s.ragdollActive = Boolean(msg.ragdollActive);
 
         broadcastToRoom(
           joinedRoom,
@@ -677,6 +683,9 @@ export function removeStyle(id) {
             isSwinging: s.isSwinging,
             emoteId: s.emoteId,
             emoteLoop: s.emoteLoop,
+            leftHandItem: s.leftHandItem,
+            rightHandItem: s.rightHandItem,
+            ragdollActive: s.ragdollActive,
           },
           selfId,
         );

@@ -55,6 +55,9 @@ export interface RemotePlayerState {
   isSwinging: boolean;
   emoteId: string | null;
   emoteLoop: boolean;
+  leftHandItem?: string | null;
+  rightHandItem?: string | null;
+  ragdollActive?: boolean;
   isSlimArms: boolean;
   skinDataUrl: string | null;
 }
@@ -72,6 +75,9 @@ export interface LocalPlayerStatePayload {
   isSwinging: boolean;
   emoteId: string | null;
   emoteLoop: boolean;
+  leftHandItem?: string | null;
+  rightHandItem?: string | null;
+  ragdollActive?: boolean;
 }
 
 export interface ChatMessageEvent {

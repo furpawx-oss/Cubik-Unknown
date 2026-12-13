@@ -1238,6 +1238,9 @@ export function BaseplateViewport() {
             isSwinging: tel.isSwinging,
             emoteId: activeEmoteRef.current?.clip.id ?? null,
             emoteLoop: activeEmoteRef.current?.loop ?? isEmoteLoopRef.current,
+            leftHandItem: weaponState.leftHandItem,
+            rightHandItem: weaponState.rightHandItem,
+            ragdollActive: weaponState.ragdollActive,
           });
         }
       }
