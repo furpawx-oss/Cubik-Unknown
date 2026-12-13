@@ -631,8 +631,13 @@ export function createFirstPersonController(
       const bobOffsetY =
         (isCrawling ? crawlHeaveY : Math.sin(bobPhase * 2) * 0.02 * runAmp * bobAmount) * bobScale;
       const bobOffsetX = Math.cos(bobPhase) * 0.01 * runAmp * bobAmount * bobScale;
+      const limpIntensity =
+        !isCrawling && medSpeedMult < 0.92
+          ? THREE.MathUtils.clamp((0.92 - medSpeedMult) * 2.2, 0, 1)
+          : 0;
+      const limpRoll = limpIntensity * Math.max(0, Math.sin(bobPhase)) * 0.022 * bobAmount * bobScale;
       const bobRoll =
-        (isCrawling ? crawlRoll : Math.sin(bobPhase) * 0.0055 * sprintBlend * bobAmount) * bobScale;
+        (isCrawling ? crawlRoll : Math.sin(bobPhase) * 0.0055 * sprintBlend * bobAmount) * bobScale + limpRoll;
       const bobPitch = -Math.abs(Math.sin(bobPhase)) * 0.003 * sprintBlend * bobAmount * bobScale;
 
       const forwardOffset = THREE.MathUtils.lerp(

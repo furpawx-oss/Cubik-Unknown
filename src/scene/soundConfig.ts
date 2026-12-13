@@ -60,7 +60,8 @@ export type SoundKey =
   | 'passo'
   | 'gemido'
   | 'respiracao'
-  | 'click';
+  | 'click'
+  | 'teclado_digitando';
 
 export const SONS: Record<SoundKey, readonly string[]> = {
   osso_quebrando: [
@@ -91,8 +92,8 @@ export const SONS: Record<SoundKey, readonly string[]> = {
   sound_cannon_explosao: [
     '/assets/aistudio/nuclear-explosion_AJfBuI6_077e6ddf.mp3',
   ],
-  heartbeat_leve: ['/assets/aistudio/heart_beat_8ccf707e.mp3'],
-  heartbeat_critico: ['/assets/aistudio/heart_beat_2_b22b7026.mp3'],
+  heartbeat_leve: ['/assets/aistudio/heartbeat.mp3'],
+  heartbeat_critico: ['/assets/aistudio/heartbeat.mp3'],
   ouvido_trauma: ['/assets/aistudio/pior-som-2026-12-11_9edd25f3.mp3'],
 
   // Chaves sem MP3 configurado permanecem silenciosas (zero fallback sintetizado)
@@ -103,7 +104,8 @@ export const SONS: Record<SoundKey, readonly string[]> = {
   passo: [],
   gemido: [],
   respiracao: [],
-  click: [],
+  click: ['/assets/aistudio/hud_click.mp3'],
+  teclado_digitando: ['/assets/aistudio/teclado_digitando.mp3'],
 };
 
 export function getAllConfiguredAudioUrls(): string[] {
