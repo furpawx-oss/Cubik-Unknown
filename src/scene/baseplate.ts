@@ -94,7 +94,24 @@ export function createBaseplate(maxAnisotropy: number): BaseplateRig {
 
   group.add(trimNorth, trimSouth, trimWest, trimEast);
 
-  // 4. Expansive lower horizon plane below the baseplate so the baseplate slab casts
+  // 4. Simple test wall near spawn (visible landmark for quick gameplay checks)
+  const wallWidth = 14;
+  const wallHeight = 3;
+  const wallDepth = 0.5;
+  const wallGeo = new THREE.BoxGeometry(wallWidth, wallHeight, wallDepth);
+  const wallMat = new THREE.MeshStandardMaterial({
+    color: 0x8b8f98,
+    roughness: 0.92,
+    metalness: 0.04,
+    envMapIntensity: 0.55,
+  });
+  const wallMesh = new THREE.Mesh(wallGeo, wallMat);
+  wallMesh.position.set(0, wallHeight / 2, -2);
+  wallMesh.castShadow = true;
+  wallMesh.receiveShadow = true;
+  group.add(wallMesh);
+
+  // 5. Expansive lower horizon plane below the baseplate so the baseplate slab casts
   //    real-time shadows at its edges and fades smoothly into atmospheric fog
   const horizonGeo = new THREE.PlaneGeometry(1400, 1400);
   horizonGeo.rotateX(-Math.PI / 2);
@@ -121,6 +138,8 @@ export function createBaseplate(maxAnisotropy: number): BaseplateRig {
       trimGeoNS.dispose();
       trimGeoEW.dispose();
       trimMat.dispose();
+      wallGeo.dispose();
+      wallMat.dispose();
       horizonGeo.dispose();
       horizonMat.dispose();
       textures.dispose();
