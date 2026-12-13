@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Minecraft';
+  src: url('/fonts/Minecraft.otf') format('opentype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: 'Minecraft', monospace;
+  --font-mono: 'Minecraft', monospace;
+}
+
+html,
+body,
+#root,
+button,
+input,
+textarea,
+select {
+  font-family: 'Minecraft', monospace;
+}
+
+@keyframes bloodScreenDrift {
+  0% {
+    transform: translateY(-13%);
+  }
+  100% {
+    transform: translateY(0%);
+  }
+}
+
+@keyframes auraRiseSlow {
+  0% {
+    transform: translateY(10%);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translateY(-4%);
+    opacity: 0.98;
+  }
+  100% {
+    transform: translateY(10%);
+    opacity: 0.72;
+  }
+}
+
+@keyframes cutFlashFade {
+  0% {
+    opacity: 0.78;
+  }
+  100% {
+    opacity: 0;
+  }
+}

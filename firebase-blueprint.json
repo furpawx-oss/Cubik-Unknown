@@ -1,0 +1,197 @@
+{
+  "entities": {
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Private Google account profile for the authenticated user (isolated PII).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "photoURL", "createdAt", "updatedAt"]
+    },
+    "PlayerPresence": {
+      "title": "PlayerPresence",
+      "description": "Public online player presence visible in the Server List and multiplayer directory (no PII).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "online": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["lobby", "hosting", "in-game"]
+        },
+        "activeServerCode": {
+          "type": "string",
+          "maxLength": 6
+        },
+        "lastSeen": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "photoURL", "online", "status", "activeServerCode", "lastSeen", "createdAt"]
+    },
+    "GameServer": {
+      "title": "GameServer",
+      "description": "Multiplayer room listing with host online heartbeat and ownership verification.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 6,
+          "pattern": "^[A-Z0-9]{4,6}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "hostName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "maxPlayers": {
+          "type": "integer"
+        },
+        "playerCount": {
+          "type": "integer"
+        },
+        "hasPassword": {
+          "type": "boolean"
+        },
+        "hostOnline": {
+          "type": "boolean"
+        },
+        "brokerUrl": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "serverUrl": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "pwSalt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "lastHeartbeat": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "code",
+        "name",
+        "hostName",
+        "ownerUid",
+        "ownerId",
+        "maxPlayers",
+        "playerCount",
+        "hasPassword",
+        "hostOnline",
+        "brokerUrl",
+        "serverUrl",
+        "pwSalt",
+        "lastHeartbeat",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserPrivate"
+      },
+      "description": "Strictly private user profile containing email PII, accessible only to the owning user."
+    },
+    "/players/{playerId}": {
+      "schema": {
+        "$ref": "#/entities/PlayerPresence"
+      },
+      "description": "Public online player presence records without PII, writable only by the owning player."
+    },
+    "/servers/{serverId}": {
+      "schema": {
+        "$ref": "#/entities/GameServer"
+      },
+      "description": "Hosted multiplayer game server records with strict ownerUid enforcement and heartbeat status."
+    }
+  }
+}
